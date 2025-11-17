@@ -15,8 +15,8 @@ from flask_login import (
 import os
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = os.environ.get('FOOD_BLOG_SECRET', 'taste-the-world')
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///food_blog.db'
+app.config['SECRET_KEY'] = os.environ.get('VOCAL_BLOG_SECRET', 'sing-the-story')
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///vocal_blog.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
@@ -55,7 +55,7 @@ class Post(db.Model):
     comments = db.relationship('Comment', backref='post', cascade='all, delete-orphan', lazy='dynamic')
 
     def hero_image(self):
-        return self.image_url or "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=60"
+        return self.image_url or "https://images.unsplash.com/photo-1485579149621-3123dd979885?auto=format&fit=crop&w=1200&q=60"
 
 
 class Comment(db.Model):
@@ -69,53 +69,58 @@ class Comment(db.Model):
 
 def seed_demo_posts():
     if Post.query.count() == 0:
-        demo_user = User.query.filter_by(username='chef').first()
+        demo_user = User.query.filter_by(username='singer').first()
         if not demo_user:
-            demo_user = User(username='chef')
-            demo_user.set_password('tasteatlas')
+            demo_user = User(username='singer')
+            demo_user.set_password('vocalatlas')
             db.session.add(demo_user)
             db.session.commit()
         demo_posts = [
             Post(
-                title="Neapolitan Pizza Nights",
-                summary="Wood-fired pizza with blistered crust, bright tomatoes, and creamy mozzarella.",
-                content="""Those charred spots on a Neapolitan pie are flavor-packed caramelization. Layer San Marzano tomatoes, buffalo mozzarella, and basil, then bake in the hottest oven you can manage. Finish with excellent olive oil and flaky salt.""",
-                image_url="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1200&q=60",
-                category="Italian",
+                title="Sunrise Vocal Reset",
+                summary="Gentle sirens + lip trills to shake off morning rasp before studio work.",
+                content="""Started with steam inhalation, then 10 minutes of lip trills from A3 to E5.
+Shifted into octave slides focusing on relaxed jaw and lifted soft palate. Passaggio felt smoother when I pictured the sound buzzing between my eyes.
+Next time: record a quick clip to compare tone before and after warm-up.""",
+                image_url="https://images.unsplash.com/photo-1487215078519-e21cc028cb29?auto=format&fit=crop&w=1200&q=60",
+                category="Warm-up",
                 author=demo_user
             ),
             Post(
-                title="Bangkok Market Bowl",
-                summary="A rainbow curry bowl with crunchy veg, coconut broth, and jasmine rice.",
-                content="""Toast your curry paste in coconut cream, add vegetables with staggered cook times, and finish with herbs, lime, and crushed peanuts. Serve over fluffy jasmine rice for balance.""",
-                image_url="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=60",
-                category="Thai",
+                title="Loft Session w/ The Band",
+                summary="Tracked two originals live - big lessons on breath pacing between stacked harmonies.",
+                content="""Ran 'Neon Rivers' twice. Verse phrasing needed more air - switched to staggered breaths and suddenly the belts felt effortless.
+For the bridge, layered airy head-voice doubles. Used SM7B for leads, Soyuz 1973 for background shimmer.
+Mixing note: add slapback delay to first chorus ad-lib.""",
+                image_url="https://images.unsplash.com/photo-1485579149621-3123dd979885?auto=format&fit=crop&w=1200&q=60",
+                category="Live take",
                 author=demo_user
             ),
             Post(
-                title="Sunrise Acai Smoothie",
-                summary="Thick smoothie bowl topped with tropical fruit, cacao nibs, and chia.",
-                content="""Blend frozen acai, bananas, and mango with just enough coconut water. Top with sliced fruit, granola, and seeds for crunch. A drizzle of honey ties it together.""",
-                image_url="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=60",
-                category="Breakfast",
+                title="Night Drive Set List",
+                summary="Sequenced a moody cover run for Saturday's rooftop set - lean vibes and storytelling.",
+                content="""Final order: 1) 'Gravity' stripped, 2) original 'Slow Motion', 3) mashup of 'Adore You' + 'Electric Feel'.
+Practiced transitions with loop pedal swells. Key insight: drop 'Slow Motion' intro down a whole step to save the belt for the outro.
+Need to print lyric cheats in case nerves kick in.""",
+                image_url="https://images.unsplash.com/photo-1507878866276-a947ef722fee?auto=format&fit=crop&w=1200&q=60",
+                category="Set list",
                 author=demo_user
             )
         ]
         db.session.add_all(demo_posts)
         db.session.commit()
-        second_user = User.query.filter_by(username='taster').first()
+        second_user = User.query.filter_by(username='listener').first()
         if not second_user:
-            second_user = User(username='taster')
-            second_user.set_password('tasteatlas')
+            second_user = User(username='listener')
+            second_user.set_password('vocalatlas')
             db.session.add(second_user)
             db.session.commit()
         sample_comments = [
-            Comment(body="Tried this last weekend—turned out perfect!", post=demo_posts[0], author=second_user),
-            Comment(body="Adding kaffir lime leaves really brightens the broth.", post=demo_posts[1], author=demo_user)
+            Comment(body="Love the passaggio tip-going to try that 'forward' cue tomorrow.", post=demo_posts[0], author=second_user),
+            Comment(body="Layering those airy doubles probably made the hook float. Can't wait to hear it.", post=demo_posts[1], author=demo_user)
         ]
         db.session.add_all(sample_comments)
         db.session.commit()
-
 
 @app.route('/')
 def index():
@@ -138,16 +143,16 @@ def post_detail(post_id):
     post = Post.query.get_or_404(post_id)
     if request.method == 'POST':
         if not current_user.is_authenticated:
-            flash('Log in to share a comment.', 'warning')
+            flash('Log in to share a note.', 'warning')
             return redirect(url_for('login', next=url_for('post_detail', post_id=post.id)))
         body = request.form.get('body', '').strip()
         if not body:
-            flash('Comment cannot be empty.', 'danger')
+            flash('Note cannot be empty.', 'danger')
             return redirect(url_for('post_detail', post_id=post.id))
         comment = Comment(body=body, post=post, author=current_user)
         db.session.add(comment)
         db.session.commit()
-        flash('Comment added.', 'success')
+        flash('Note added.', 'success')
         return redirect(url_for('post_detail', post_id=post.id))
     comments = post.comments.order_by(Comment.created_at.desc()).all()
     return render_template('post.html', post=post, comments=comments)
@@ -172,7 +177,7 @@ def add_post():
         )
         db.session.add(new_post)
         db.session.commit()
-        flash('New recipe story published!', 'success')
+        flash('Session logged!', 'success')
         return redirect(url_for('index'))
     return render_template('add_post.html')
 
@@ -182,7 +187,7 @@ def add_post():
 def edit_post(post_id):
     post = Post.query.get_or_404(post_id)
     if post.user_id != current_user.id:
-        flash('You can only edit your own stories.', 'danger')
+        flash('You can only edit your own entries.', 'danger')
         return redirect(url_for('post_detail', post_id=post.id))
     if request.method == 'POST':
         post.title = request.form['title']
@@ -191,7 +196,7 @@ def edit_post(post_id):
         post.image_url = request.form.get('image_url')
         post.category = request.form.get('category')
         db.session.commit()
-        flash('Post updated with fresh flavors.', 'info')
+        flash('Entry updated.', 'info')
         return redirect(url_for('post_detail', post_id=post.id))
     return render_template('edit_post.html', post=post)
 
@@ -201,11 +206,11 @@ def edit_post(post_id):
 def delete_post(post_id):
     post = Post.query.get_or_404(post_id)
     if post.user_id != current_user.id:
-        flash('You can only delete your own stories.', 'danger')
+        flash('You can only delete your own entries.', 'danger')
         return redirect(url_for('post_detail', post_id=post.id))
     db.session.delete(post)
     db.session.commit()
-    flash('Post deleted.', 'warning')
+    flash('Entry deleted.', 'warning')
     return redirect(url_for('index'))
 
 

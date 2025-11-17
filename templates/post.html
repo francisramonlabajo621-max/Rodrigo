@@ -4,7 +4,7 @@
     <div class="col-lg-10 mx-auto">
         <div class="post-hero mb-4 rounded-4" style="background-image: url('{{ post.hero_image() }}');"></div>
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-            <span class="badge bg-primary-subtle text-primary">{{ post.category or 'Food story' }}</span>
+            <span class="badge bg-primary-subtle text-primary">{{ post.category or 'Vocal entry' }}</span>
             <small class="text-muted">Published {{ post.date_posted.strftime('%B %d, %Y') }}</small>
         </div>
         <p class="text-muted small mb-4">Shared by {{ post.author.username if post.author else 'Guest' }}</p>
@@ -18,7 +18,7 @@
             <a href="{{ url_for('edit_post', post_id=post.id) }}" class="btn btn-outline-secondary d-flex align-items-center gap-2">
                 <i class="bi bi-pencil"></i><span>Edit</span>
             </a>
-            <form method="post" action="{{ url_for('delete_post', post_id=post.id) }}" onsubmit="return confirm('Delete this story?');">
+            <form method="post" action="{{ url_for('delete_post', post_id=post.id) }}" onsubmit="return confirm('Delete this entry?');">
                 <button class="btn btn-outline-danger d-flex align-items-center gap-2" type="submit">
                     <i class="bi bi-trash"></i><span>Delete</span>
                 </button>
@@ -26,24 +26,24 @@
         </div>
         {% endif %}
         <div class="mt-4 mb-5">
-            <a href="/" class="btn btn-link ps-0">&larr; Back to stories</a>
+            <a href="/" class="btn btn-link ps-0">&larr; Back to journal</a>
         </div>
         <section class="comment-section glassy p-4 p-md-5 rounded-4">
             <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
-                <h3 class="h4 mb-0">Comments</h3>
+                <h3 class="h4 mb-0">Session notes</h3>
                 <span class="badge bg-dark-subtle text-dark">{{ comments|length }} notes</span>
             </div>
             {% if current_user.is_authenticated %}
             <form method="post" class="mb-4">
-                <label class="form-label fw-semibold">Add your thoughts</label>
-                <textarea name="body" rows="3" class="form-control mb-3" placeholder="Share a tip, pairing idea, or tasting note..." required></textarea>
+                <label class="form-label fw-semibold">Add your note</label>
+                <textarea name="body" rows="3" class="form-control mb-3" placeholder="Share a harmony hack, breath cue, or encouragement..." required></textarea>
                 <div class="text-end">
-                    <button class="btn btn-primary" type="submit">Post comment</button>
+                    <button class="btn btn-primary" type="submit">Post note</button>
                 </div>
             </form>
             {% else %}
             <div class="alert alert-info mb-4">
-                <strong>Hungry to chime in?</strong> <a href="{{ url_for('login', next=request.path) }}">Log in</a> to leave a comment.
+                <strong>Ready to chime in?</strong> <a href="{{ url_for('login', next=request.path) }}">Log in</a> to leave a note.
             </div>
             {% endif %}
             <div class="comment-stack">
@@ -58,7 +58,7 @@
                     </div>
                     {% endfor %}
                 {% else %}
-                    <p class="text-muted mb-0">No comments yet. Be the first to drop a tasting note.</p>
+                    <p class="text-muted mb-0">No notes yet. Be the first to drop a harmony idea.</p>
                 {% endif %}
             </div>
         </section>

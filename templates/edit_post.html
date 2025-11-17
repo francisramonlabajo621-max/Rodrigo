@@ -2,8 +2,8 @@
 {% block content %}
 <div class="col-lg-8 mx-auto">
     <div class="glass-form p-5 rounded-4">
-        <p class="text-uppercase text-accent small fw-semibold mb-2">Update</p>
-        <h2 class="fw-semibold mb-4">Polish this flavor story</h2>
+        <p class="text-uppercase text-accent small fw-semibold mb-2">Edit log</p>
+        <h2 class="fw-semibold mb-4">Refine this vocal entry</h2>
         <form method="post">
             <div class="mb-4">
                 <label class="form-label">Title</label>
@@ -14,7 +14,7 @@
                 <input type="text" name="summary" class="form-control" maxlength="200" value="{{ post.summary }}" required>
             </div>
             <div class="mb-4">
-                <label class="form-label">Full story / recipe</label>
+                <label class="form-label">Session notes</label>
                 <textarea name="content" rows="7" class="form-control" required>{{ post.content }}</textarea>
             </div>
             <div class="row g-3 mb-4">
